@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Морський бій онлайн</title>
+<title>Battleship Online</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
-  <h1>⚓ Морський бій</h1>
-  <div id="statusBadge" class="status status-lobby">Не підключено</div>
+  <h1>⚓ Battleship</h1>
+  <div id="statusBadge" class="status status-lobby">Not connected</div>
 </header>
 
 <main>
@@ -18,27 +18,27 @@
   <!-- LOBBY SCREEN -->
   <section id="screen-lobby" class="screen">
     <div class="card">
-      <h2>Створити гру</h2>
-      <p>Натисніть кнопку, скопіюйте посилання і надішліть другові.</p>
-      <button id="btnCreate" class="btn btn-primary">Створити кімнату</button>
+      <h2>Create Game</h2>
+      <p>Click the button, copy the link, and send it to your friend.</p>
+      <button id="btnCreate" class="btn btn-primary">Create Room</button>
       <div id="createResult" class="hidden">
-        <label>Посилання для друга:</label>
+        <label>Link for your friend:</label>
         <div class="copy-row">
           <input id="roomLink" type="text" readonly>
-          <button id="btnCopyLink" class="btn btn-small">Копіювати</button>
+          <button id="btnCopyLink" class="btn btn-small">Copy</button>
         </div>
-        <p class="hint">Очікування підключення суперника…</p>
+        <p class="hint">Waiting for opponent to connect…</p>
       </div>
     </div>
 
-    <div class="divider">або</div>
+    <div class="divider">or</div>
 
     <div class="card">
-      <h2>Приєднатися до гри</h2>
-      <p>Вставте код кімнати, який надіслав друг.</p>
+      <h2>Join a Game</h2>
+      <p>Paste the room code your friend sent you.</p>
       <div class="copy-row">
-        <input id="roomCodeInput" type="text" placeholder="Код кімнати">
-        <button id="btnJoin" class="btn btn-primary">Приєднатися</button>
+        <input id="roomCodeInput" type="text" placeholder="Room code">
+        <button id="btnJoin" class="btn btn-primary">Join</button>
       </div>
       <p id="joinError" class="error hidden"></p>
     </div>
@@ -46,14 +46,14 @@
 
   <!-- PLACEMENT SCREEN -->
   <section id="screen-placement" class="screen hidden">
-    <h2>Розставте кораблі</h2>
+    <h2>Place your ships</h2>
     <div class="placement-controls">
       <div id="shipList" class="ship-list"></div>
       <div class="placement-buttons">
-        <button id="btnRotate" class="btn">Обертати (горизонтально)</button>
-        <button id="btnRandomize" class="btn">Випадково</button>
-        <button id="btnResetPlacement" class="btn">Скинути</button>
-        <button id="btnReady" class="btn btn-primary" disabled>Готово</button>
+        <button id="btnRotate" class="btn">Rotate (horizontal)</button>
+        <button id="btnRandomize" class="btn">Random</button>
+        <button id="btnResetPlacement" class="btn">Reset</button>
+        <button id="btnReady" class="btn btn-primary" disabled>Ready</button>
       </div>
     </div>
     <div id="placementBoard" class="board"></div>
@@ -65,11 +65,11 @@
     <div id="turnIndicator" class="turn-indicator">—</div>
     <div class="boards-wrap">
       <div class="board-col">
-        <h3>Ваше поле</h3>
+        <h3>Your board</h3>
         <div id="myBoard" class="board board-small"></div>
       </div>
       <div class="board-col">
-        <h3>Поле супротивника</h3>
+        <h3>Enemy board</h3>
         <div id="enemyBoard" class="board"></div>
       </div>
     </div>
@@ -78,9 +78,9 @@
   <!-- GAME OVER SCREEN -->
   <section id="screen-gameover" class="screen hidden">
     <div class="card center">
-      <h2 id="gameOverTitle">Гру завершено</h2>
+      <h2 id="gameOverTitle">Game Over</h2>
       <p id="gameOverText"></p>
-      <button id="btnPlayAgain" class="btn btn-primary" onclick="location.reload()">Грати знову</button>
+      <button id="btnPlayAgain" class="btn btn-primary" onclick="location.reload()">Play Again</button>
     </div>
   </section>
 

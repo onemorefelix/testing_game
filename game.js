@@ -1,11 +1,11 @@
-// Морський бій — P2P мультиплеєр через PeerJS (WebRTC), без бекенду.
+// Battleship — P2P multiplayer via PeerJS (WebRTC), no backend required.
 
 const SHIPS = [
-  { id: 'carrier',    name: 'Авіаносець',      len: 5 },
-  { id: 'battleship', name: 'Лінкор',          len: 4 },
-  { id: 'cruiser',    name: 'Крейсер',         len: 3 },
-  { id: 'submarine',  name: 'Підводний човен', len: 3 },
-  { id: 'destroyer',  name: 'Есмінець',        len: 2 },
+  { id: 'carrier',    name: 'Carrier',    len: 5 },
+  { id: 'battleship', name: 'Battleship', len: 4 },
+  { id: 'cruiser',    name: 'Cruiser',    len: 3 },
+  { id: 'submarine',  name: 'Submarine',  len: 3 },
+  { id: 'destroyer',  name: 'Destroyer',  len: 2 },
 ];
 const ROOM_PREFIX = 'btlshp-';
 const SIZE = 10;
@@ -67,7 +67,7 @@ function createRoom() {
     el('roomLink').value = link;
     el('createResult').classList.remove('hidden');
     el('btnCreate').disabled = true;
-    setStatus('Очікування суперника…', 'status-waiting');
+    setStatus('Waiting for opponent…', 'status-waiting');
   });
 
   peer.on('connection', (c) => {
@@ -77,7 +77,7 @@ function createRoom() {
 
   peer.on('error', (err) => {
     console.error(err);
-    log('Помилка з\'єднання: ' + err.type);
+    log('Connection error: ' + err.type);
   });
 }
 
@@ -91,24 +91,24 @@ function joinRoom(code) {
     conn = peer.connect(ROOM_PREFIX + code, { reliable: true });
     conn.on('open', () => setupConnection());
     conn.on('error', (err) => {
-      el('joinError').textContent = 'Не вдалося підключитись. Перевірте код.';
+      el('joinError').textContent = 'Could not connect. Check the code.';
       el('joinError').classList.remove('hidden');
     });
   });
 
   peer.on('error', (err) => {
     console.error(err);
-    el('joinError').textContent = 'Не вдалося підключитись. Перевірте код.';
+    el('joinError').textContent = 'Could not connect. Check the code.';
     el('joinError').classList.remove('hidden');
   });
 }
 
 function setupConnection() {
-  setStatus('Підключено', 'status-connected');
+  setStatus('Connected', 'status-connected');
   conn.on('data', handleMessage);
   conn.on('close', () => {
-    setStatus('Суперник відключився', 'status-lobby');
-    log('З\'єднання втрачено.');
+    setStatus('Opponent disconnected', 'status-lobby');
+    log('Connection lost.');
   });
   showScreen('placement');
   renderShipList();
@@ -204,7 +204,7 @@ function attemptPlace(x, y) {
   updateReadyButton();
 
   if (currentShipIdx >= SHIPS.length) {
-    el('placementStatus').textContent = 'Всі кораблі розставлено. Натисніть "Готово".';
+    el('placementStatus').textContent = 'All ships placed. Click "Ready".';
   }
 }
 
@@ -230,7 +230,7 @@ function randomizePlacement() {
   renderShipList();
   renderPlacementBoard();
   updateReadyButton();
-  el('placementStatus').textContent = 'Кораблі розставлено випадково. Натисніть "Готово".';
+  el('placementStatus').textContent = 'Ships placed randomly. Click "Ready".';
 }
 
 function resetPlacement() {
@@ -301,10 +301,10 @@ function updateTurnIndicator() {
   const indicator = el('turnIndicator');
   if (gameOver) return;
   if (turn === 'me') {
-    indicator.textContent = 'Ваш хід — стріляйте по полю супротивника';
+    indicator.textContent = 'Your turn — fire at the enemy board';
     indicator.className = 'turn-indicator my-turn';
   } else {
-    indicator.textContent = 'Хід супротивника…';
+    indicator.textContent = "Opponent's turn…";
     indicator.className = 'turn-indicator their-turn';
   }
 }
@@ -380,10 +380,10 @@ function applyIncomingResult(msg) {
 function endGame(won) {
   gameOver = true;
   showScreen('gameover');
-  el('gameOverTitle').textContent = won ? '🎉 Перемога!' : '💥 Поразка';
+  el('gameOverTitle').textContent = won ? '🎉 Victory!' : '💥 Defeat';
   el('gameOverText').textContent = won
-    ? 'Ви потопили весь флот супротивника.'
-    : 'Ваш флот потоплено.';
+    ? "You sank the enemy's entire fleet."
+    : 'Your fleet has been sunk.';
 }
 
 // ---------- Messages ----------
@@ -417,7 +417,7 @@ el('btnCopyLink').addEventListener('click', async () => {
   input.select();
   try {
     await navigator.clipboard.writeText(input.value);
-    log('Посилання скопійовано.');
+    log('Link copied.');
   } catch {
     document.execCommand('copy');
   }
@@ -425,7 +425,7 @@ el('btnCopyLink').addEventListener('click', async () => {
 
 el('btnRotate').addEventListener('click', () => {
   orientation = orientation === 'H' ? 'V' : 'H';
-  el('btnRotate').textContent = `Обертати (${orientation === 'H' ? 'горизонтально' : 'вертикально'})`;
+  el('btnRotate').textContent = `Rotate (${orientation === 'H' ? 'horizontal' : 'vertical'})`;
 });
 
 el('btnRandomize').addEventListener('click', randomizePlacement);
@@ -434,7 +434,7 @@ el('btnResetPlacement').addEventListener('click', resetPlacement);
 el('btnReady').addEventListener('click', () => {
   localReady = true;
   el('btnReady').disabled = true;
-  el('placementStatus').textContent = 'Очікування готовності суперника…';
+  el('placementStatus').textContent = "Waiting for opponent to be ready…";
   send({ type: 'ready' });
   startBattleIfBothReady();
 });
