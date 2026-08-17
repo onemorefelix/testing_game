@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Морський бій онлайн</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>⚓ Морський бій</h1>
+  <div id="statusBadge" class="status status-lobby">Не підключено</div>
+</header>
+
+<main>
+
+  <!-- LOBBY SCREEN -->
+  <section id="screen-lobby" class="screen">
+    <div class="card">
+      <h2>Створити гру</h2>
+      <p>Натисніть кнопку, скопіюйте посилання і надішліть другові.</p>
+      <button id="btnCreate" class="btn btn-primary">Створити кімнату</button>
+      <div id="createResult" class="hidden">
+        <label>Посилання для друга:</label>
+        <div class="copy-row">
+          <input id="roomLink" type="text" readonly>
+          <button id="btnCopyLink" class="btn btn-small">Копіювати</button>
+        </div>
+        <p class="hint">Очікування підключення суперника…</p>
+      </div>
+    </div>
+
+    <div class="divider">або</div>
+
+    <div class="card">
+      <h2>Приєднатися до гри</h2>
+      <p>Вставте код кімнати, який надіслав друг.</p>
+      <div class="copy-row">
+        <input id="roomCodeInput" type="text" placeholder="Код кімнати">
+        <button id="btnJoin" class="btn btn-primary">Приєднатися</button>
+      </div>
+      <p id="joinError" class="error hidden"></p>
+    </div>
+  </section>
+
+  <!-- PLACEMENT SCREEN -->
+  <section id="screen-placement" class="screen hidden">
+    <h2>Розставте кораблі</h2>
+    <div class="placement-controls">
+      <div id="shipList" class="ship-list"></div>
+      <div class="placement-buttons">
+        <button id="btnRotate" class="btn">Обертати (горизонтально)</button>
+        <button id="btnRandomize" class="btn">Випадково</button>
+        <button id="btnResetPlacement" class="btn">Скинути</button>
+        <button id="btnReady" class="btn btn-primary" disabled>Готово</button>
+      </div>
+    </div>
+    <div id="placementBoard" class="board"></div>
+    <p id="placementStatus" class="hint"></p>
+  </section>
+
+  <!-- BATTLE SCREEN -->
+  <section id="screen-battle" class="screen hidden">
+    <div id="turnIndicator" class="turn-indicator">—</div>
+    <div class="boards-wrap">
+      <div class="board-col">
+        <h3>Ваше поле</h3>
+        <div id="myBoard" class="board board-small"></div>
+      </div>
+      <div class="board-col">
+        <h3>Поле супротивника</h3>
+        <div id="enemyBoard" class="board"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section id="screen-gameover" class="screen hidden">
+    <div class="card center">
+      <h2 id="gameOverTitle">Гру завершено</h2>
+      <p id="gameOverText"></p>
+      <button id="btnPlayAgain" class="btn btn-primary" onclick="location.reload()">Грати знову</button>
+    </div>
+  </section>
+
+  <div id="log" class="log"></div>
+
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
